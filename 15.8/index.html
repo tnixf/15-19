@@ -1,0 +1,54 @@
+<html>
+<head>
+    <link rel="stylesheet" type="text/css" href="styles.css">
+</head>
+<body>
+    <form id="film-form">
+        <label for="title">Название:</label><br>
+        <input type="text" id="title" name="title"><br>
+        <span class="error-message" id="title-error"></span>
+
+        <label for="genre">Жанр:</label><br>
+        <input type="text" id="genre" name="genre"><br>
+        <span class="error-message" id="genre-error"></span>
+
+        <label for="releaseYear">Год:</label><br>
+        <input type="text" id="releaseYear" name="releaseYear"><br>
+        <span class="error-message" id="releaseYear-error"></span>
+        
+        <input type="checkbox" id="isWatched" name="isWatched">
+        <label for="isWatched">Успели посмотреть?</label><br>
+        <input type="submit" value="Submit">
+    </form>
+
+    <div class="controls">
+        <div class="filter-controls">
+            <input type="text" id="filter-title" placeholder="Название фильма">
+            <input type="text" id="filter-genre" placeholder="Жанр">
+            <input type="text" id="filter-year" placeholder="Год релиза">
+            <select id="filter-watched">
+                <option value="all">Все</option>
+                <option value="watched">Просмотренные</option>
+                <option value="not-watched">Не просмотренные</option>
+            </select>
+        </div>
+        <button id="delete-all" class="delete-btn">Удалить все</button>
+    </div>
+
+    <table id="film-table">
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>Жанр</th>
+                <th>Год</th>
+                <th>Успели посмотреть?</th>
+                <th>Действие</th>
+            </tr>
+        </thead>
+        <tbody id="film-tbody">
+            <!-- Rows will be inserted here -->
+        </tbody>
+    </table>
+    <script src="script.js"></script>
+</body>
+</html>
