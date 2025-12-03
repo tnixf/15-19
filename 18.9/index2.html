@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 18.9.2</title>
+    <style>
+        #progress-bar {
+            width: 500px;
+            height: 20px;
+            background-color: purple;
+            transform-origin: left center;
+            transform: scaleX(0);
+        }
+        
+        #timer {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="progress-bar"></div>
+    <div id="timer">0</div>
+
+    <script>
+        function progress(time) {
+            const progressBar = document.getElementById('progress-bar');
+            const timerElement = document.getElementById('timer');
+            
+            const animationTime = Math.max(time, 2) * 1000;
+            
+            timerElement.textContent = '0 с';
+            
+            progressBar.style.transition = `transform ${animationTime}ms linear`;
+            
+            setTimeout(() => {
+                progressBar.style.transform = 'scaleX(1)';
+            }, 10);
+            
+            let seconds = 0;
+            const timer = setInterval(() => {
+                seconds++;
+                timerElement.textContent = `${seconds} с`;
+                
+                if (seconds >= animationTime / 1000) {
+                    clearInterval(timer);
+                }
+            }, 1000);
+        }
+
+        progress(7);
+    </script>
+</body>
+</html>
